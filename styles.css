@@ -1,0 +1,242 @@
+:root {
+  --fondo: #f1f5f9;
+  --superficie: #ffffff;
+  --texto: #0f172a;
+  --texto-suave: #64748b;
+  --borde: #e2e8f0;
+
+  --primario: #4f46e5;
+  --primario-oscuro: #4338ca;
+
+  --ingreso: #059669;
+  --ingreso-fondo: #d1fae5;
+  --gasto: #e11d48;
+  --gasto-fondo: #ffe4e6;
+
+  --sombra: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(180deg, #e0e7ff 0%, var(--fondo) 260px);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado { text-align: center; margin-bottom: 24px; }
+.encabezado h1 { margin: 0; font-size: 2rem; }
+.encabezado p { margin: 6px 0 0; color: var(--texto-suave); }
+
+/* ---------- Resumen ---------- */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--sombra);
+  border-left: 6px solid var(--primario);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tarjeta-titulo {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+}
+
+.tarjeta-valor {
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+}
+.tarjeta-valor small { font-size: 0.8rem; font-weight: 600; color: var(--texto-suave); }
+
+.tarjeta-ingreso { border-left-color: var(--ingreso); }
+.tarjeta-ingreso .tarjeta-valor { color: var(--ingreso); }
+
+.tarjeta-gasto { border-left-color: var(--gasto); }
+.tarjeta-gasto .tarjeta-valor { color: var(--gasto); }
+
+.tarjeta-balance { border-left-color: var(--primario); }
+.tarjeta-balance .tarjeta-valor { color: var(--primario); }
+.tarjeta-balance.balance-negativo { border-left-color: var(--gasto); }
+.tarjeta-balance.balance-negativo .tarjeta-valor { color: var(--gasto); }
+
+/* ---------- Paneles ---------- */
+.panel {
+  background: var(--superficie);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--sombra);
+  margin-bottom: 20px;
+}
+.panel h2 { margin: 0 0 14px; font-size: 1.1rem; }
+
+/* ---------- Formulario ---------- */
+form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+form.editando {
+  outline: 2px dashed #f59e0b;
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
+input, select, button {
+  font: inherit;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+}
+
+input, select {
+  background: #f8fafc;
+  color: var(--texto);
+}
+input#descripcion { flex: 2 1 200px; }
+input#monto { flex: 1 1 120px; font-variant-numeric: tabular-nums; }
+select { flex: 1 1 110px; }
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primario);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  background: #fff;
+}
+
+button { cursor: pointer; border: none; font-weight: 600; transition: 0.2s; }
+button[hidden] { display: none; }
+
+.btn-primario { background: var(--primario); color: #fff; }
+.btn-primario:hover { background: var(--primario-oscuro); }
+
+.btn-secundario { background: #e2e8f0; color: var(--texto); }
+.btn-secundario:hover { background: #cbd5e1; }
+
+/* ---------- Tabla ---------- */
+table { width: 100%; border-collapse: collapse; }
+
+th, td { padding: 12px; text-align: left; }
+th:nth-child(2), td:nth-child(2) { text-align: right; }
+th:nth-child(3), td:nth-child(3),
+th:nth-child(4), td:nth-child(4) { text-align: center; }
+
+th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  border-bottom: 2px solid var(--borde);
+}
+
+tbody tr { border-bottom: 1px solid var(--borde); }
+tbody tr:hover { background: #f8fafc; }
+
+.col-monto { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.positivo { color: var(--ingreso); }
+.negativo { color: var(--gasto); }
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-ingreso { background: var(--ingreso-fondo); color: #047857; }
+.badge-gasto { background: var(--gasto-fondo); color: #be123c; }
+
+.btn-editar, .btn-eliminar {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+}
+.btn-editar:hover { background: #fef3c7; }
+.btn-eliminar:hover { background: var(--gasto-fondo); }
+
+.vacio { text-align: center; color: var(--texto-suave); padding: 16px 0 4px; margin: 0; }
+
+/* ---------- Loader ---------- */
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(241, 245, 249, 0.7);
+  backdrop-filter: blur(2px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.spinner {
+  border: 6px solid #e0e7ff;
+  border-top: 6px solid var(--primario);
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .encabezado h1 { font-size: 1.5rem; }
+
+  .resumen { grid-template-columns: 1fr; gap: 10px; }
+  .tarjeta { flex-direction: row; justify-content: space-between; align-items: center; }
+
+  form { flex-direction: column; }
+  input, select, button { width: 100%; font-size: 16px; }
+
+  table, tbody { display: block; }
+  thead { display: none; }
+
+  tbody tr {
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 6px 10px;
+  }
+
+  td, td:nth-child(2), td:nth-child(3), td:nth-child(4) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    padding: 8px 4px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  td:last-child { border-bottom: none; }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--texto-suave);
+    text-align: left;
+    margin-right: 12px;
+  }
+
+  .col-acciones button { width: auto; }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Finanzas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Loader pantalla completa -->
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <main class="app">
+
+    <header class="encabezado">
+      <h1>💰 Control de Finanzas</h1>
+      <p>Registra tus ingresos y gastos en bolivianos</p>
+    </header>
+
+    <!-- Resumen -->
+    <section class="resumen">
+      <div class="tarjeta tarjeta-ingreso">
+        <span class="tarjeta-titulo">Ingresos</span>
+        <strong class="tarjeta-valor"><small>Bs</small> <span id="ingresos">0,00</span></strong>
+      </div>
+      <div class="tarjeta tarjeta-gasto">
+        <span class="tarjeta-titulo">Gastos</span>
+        <strong class="tarjeta-valor"><small>Bs</small> <span id="gastos">0,00</span></strong>
+      </div>
+      <div class="tarjeta tarjeta-balance" id="tarjeta-balance">
+        <span class="tarjeta-titulo">Balance</span>
+        <strong class="tarjeta-valor"><small>Bs</small> <span id="balance">0,00</span></strong>
+      </div>
+    </section>
+
+    <!-- Formulario -->
+    <section class="panel">
+      <h2 id="form-titulo">Nueva transacción</h2>
+      <form id="form">
+        <input type="text" id="descripcion" placeholder="Descripción" maxlength="80" required>
+        <input type="number" id="monto" placeholder="Monto (0,00)" step="0.01" min="0.01" inputmode="decimal" required>
+
+        <select id="tipo">
+          <option value="ingreso">Ingreso</option>
+          <option value="gasto">Gasto</option>
+        </select>
+
+        <button type="submit" id="btn-guardar" class="btn-primario">Agregar</button>
+        <button type="button" id="btn-cancelar" class="btn-secundario" hidden>Cancelar</button>
+      </form>
+    </section>
+
+    <!-- Tabla -->
+    <section class="panel panel-tabla">
+      <h2>Últimos movimientos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th>Monto (Bs)</th>
+            <th>Tipo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+      <p id="vacio" class="vacio" hidden>Aún no hay transacciones.</p>
+    </section>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
