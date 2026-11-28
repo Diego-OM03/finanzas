@@ -43,6 +43,8 @@
         <input type="text" id="descripcion" placeholder="Descripción" maxlength="80" required>
         <input type="number" id="monto" placeholder="Monto (0,00)" step="0.01" min="0.01" inputmode="decimal" required>
 
+        <input type="datetime-local" id="fecha" title="Fecha y hora" required>
+
         <select id="tipo">
           <option value="ingreso">Ingreso</option>
           <option value="gasto">Gasto</option>
@@ -59,7 +61,6 @@
       <table>
         <thead>
           <tr>
-            <th>Fecha - Hora</th>
             <th>Descripción</th>
             <th>Monto (Bs)</th>
             <th>Tipo</th>

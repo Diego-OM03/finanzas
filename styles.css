@@ -114,6 +114,7 @@ input, select {
   color: var(--texto);
 }
 input#descripcion { flex: 2 1 200px; }
+input#fecha { flex: 1 1 190px; }
 input#monto { flex: 1 1 120px; font-variant-numeric: tabular-nums; }
 select { flex: 1 1 110px; }
 

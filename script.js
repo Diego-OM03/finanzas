@@ -26,6 +26,7 @@ const btnCancelar = document.getElementById("btn-cancelar");
 const inputDescripcion = document.getElementById("descripcion");
 const inputMonto = document.getElementById("monto");
 const inputTipo = document.getElementById("tipo");
+const inputFecha = document.getElementById("fecha");
 const inputDesde = document.getElementById("pdf-desde");
 const inputHasta = document.getElementById("pdf-hasta");
 const btnPdf = document.getElementById("btn-pdf");
@@ -34,6 +35,7 @@ const contador = document.getElementById("contador");
 
 // Control de edición
 let idEditando = null;
+let fechaOriginal = null; // ISO de la transacción que se está editando
 
 // Cuántos movimientos se ven en la lista (los totales siempre suman TODO)
 const POR_PAGINA = 20;
@@ -76,6 +78,24 @@ function fechaHora(iso) {
 // yyyy-mm-dd en hora local (para los <input type="date">)
 const aInputFecha = (d) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
 
+// yyyy-mm-ddThh:mm (hora local) para <input type="datetime-local">
+const aInputFechaHora = (d) => `${aInputFecha(d)}T${dos(d.getHours())}:${dos(d.getMinutes())}`;
+
+// Pone la fecha y hora actuales en el formulario (se puede cambiar)
+const fechaAhora = () => (inputFecha.value = aInputFechaHora(new Date()));
+fechaAhora();
+
+// Convierte lo escrito en el formulario a ISO.
+// Si no se tocó el minuto, conserva los segundos originales (ordena mejor).
+function fechaDelFormulario() {
+  const elegida = new Date(inputFecha.value);
+  if (isNaN(elegida)) return null;
+
+  const base = fechaOriginal ? new Date(fechaOriginal) : new Date();
+  if (aInputFechaHora(base) === inputFecha.value) return base.toISOString();
+  return elegida.toISOString();
+}
+
 // Periodo por defecto: del 1 del mes actual a hoy
 const hoy = new Date();
 inputDesde.value = aInputFecha(new Date(hoy.getFullYear(), hoy.getMonth(), 1));
@@ -84,7 +104,9 @@ inputHasta.value = aInputFecha(hoy);
 // ---------- Modo edición ----------
 function salirDeEdicion() {
   idEditando = null;
+  fechaOriginal = null;
   form.reset();
+  fechaAhora();
   formTitulo.textContent = "Nueva transacción";
   btnGuardar.textContent = "Agregar";
   btnCancelar.hidden = true;
@@ -100,6 +122,12 @@ form.addEventListener("submit", async (e) => {
   const descripcion = inputDescripcion.value.trim();
   const monto = redondear(parseFloat(inputMonto.value));
   const tipo = inputTipo.value;
+  const fecha = fechaDelFormulario();
+
+  if (!fecha) {
+    alert("Fecha y hora inválidas");
+    return;
+  }
 
   if (!descripcion) {
     alert("La descripción es obligatoria");
@@ -118,14 +146,15 @@ form.addEventListener("submit", async (e) => {
       await updateDoc(doc(db, "transacciones", idEditando), {
         descripcion,
         monto,
-        tipo
+        tipo,
+        fecha
       });
     } else {
       await addDoc(collection(db, "transacciones"), {
         descripcion,
         monto,
         tipo,
-        fecha: new Date().toISOString()
+        fecha
       });
     }
 
@@ -276,6 +305,8 @@ tabla.addEventListener("click", async (e) => {
     inputDescripcion.value = data.descripcion;
     inputMonto.value = Number(data.monto).toFixed(2);
     inputTipo.value = data.tipo;
+    fechaOriginal = data.fecha;
+    inputFecha.value = aInputFechaHora(new Date(data.fecha));
 
     idEditando = id;
     formTitulo.textContent = "Editando transacción";
