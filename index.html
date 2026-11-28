@@ -68,10 +68,25 @@
         <tbody id="tabla-body"></tbody>
       </table>
       <p id="vacio" class="vacio" hidden>Aún no hay transacciones.</p>
+      <p id="contador" class="contador"></p>
+      <button type="button" id="btn-mas" class="btn-secundario btn-mas" hidden>Ver más</button>
+    </section>
+
+    <!-- Extracto PDF -->
+    <section class="panel">
+      <h2>Extracto en PDF</h2>
+      <div class="filtro-pdf">
+        <label>Desde <input type="date" id="pdf-desde"></label>
+        <label>Hasta <input type="date" id="pdf-hasta"></label>
+        <button type="button" id="btn-pdf" class="btn-primario">📄 Descargar PDF</button>
+      </div>
     </section>
 
   </main>
 
+  <!-- Librerías para generar el PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
   <script type="module" src="script.js"></script>
 </body>
 </html>

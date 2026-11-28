@@ -137,9 +137,15 @@ button[hidden] { display: none; }
 table { width: 100%; border-collapse: collapse; }
 
 th, td { padding: 12px; text-align: left; }
-th:nth-child(2), td:nth-child(2) { text-align: right; }
-th:nth-child(3), td:nth-child(3),
-th:nth-child(4), td:nth-child(4) { text-align: center; }
+th:nth-child(3), td:nth-child(3) { text-align: right; }
+th:nth-child(4), td:nth-child(4),
+th:nth-child(5), td:nth-child(5) { text-align: center; }
+
+.col-fecha { white-space: nowrap; color: var(--texto-suave); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Filtro PDF ---------- */
+.filtro-pdf { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.filtro-pdf label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--texto-suave); flex: 1 1 150px; }
 
 th {
   font-size: 0.78rem;
@@ -220,7 +226,7 @@ tbody tr:hover { background: #f8fafc; }
     padding: 6px 10px;
   }
 
-  td, td:nth-child(2), td:nth-child(3), td:nth-child(4) {
+  td, td:nth-child(2), td:nth-child(3), td:nth-child(4), td:nth-child(5) {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -239,4 +245,8 @@ tbody tr:hover { background: #f8fafc; }
   }
 
   .col-acciones button { width: auto; }
+  .filtro-pdf label { flex: 1 1 100%; }
 }
+
+.contador { text-align: center; color: var(--texto-suave); font-size: 0.85rem; margin: 12px 0 0; }
+.btn-mas { display: block; margin: 10px auto 0; }
